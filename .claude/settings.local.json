@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:gall.dcinside.com)",
+      "Bash(awk '/id=\"page-gw-overview\"/,/id=\"page-gw-mon\"/' \"C:/Users/dayis/topwiki/wiki/index.html\")",
+      "Bash(sed -n '914,1134p' \"C:/Users/dayis/topwiki/wiki/index.html\")",
+      "Bash(python3 -c ':*)",
+      "Bash(python3:*)",
+      "Bash(netlify status:*)",
+      "Read(//c/Users/dayis/topwiki/**)",
+      "Bash(git --version)",
+      "Bash(gh auth:*)",
+      "Bash(winget install:*)",
+      "Bash(export PATH=\"$PATH:/c/Program Files/GitHub CLI\")"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "capcut"
+  ]
+}
