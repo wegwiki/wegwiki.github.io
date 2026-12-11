@@ -72,7 +72,11 @@ svg{display:block;flex:none}
 /* ══ LNB ══ */
 .lnb{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:5}
 .lnb-head{flex:none;padding:14px 14px 0}
-.lnb-head b{font-size:15px;font-weight:600;color:var(--ink);display:block;margin-bottom:10px}
+.lnb-head .lnb-head-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lnb-head b{font-size:15px;font-weight:600;color:var(--ink)}
+.lnb-close{display:none;background:none;border:none;cursor:pointer;color:var(--mute);padding:2px;line-height:1}
+.lnb-close:hover{color:var(--ink)}
+@media(max-width:768px){.lnb-close{display:block}}
 .lnb-search{position:relative;margin-bottom:10px}
 .lnb-search input{width:100%;height:32px;background:var(--fill);border:1px solid var(--line);border-radius:var(--r);padding:0 10px 0 32px;color:var(--ink);font-size:12px;outline:none;transition:border-color .2s}
 .lnb-search input:focus{border-color:var(--accent-2)}
@@ -332,7 +336,7 @@ tr:hover td{background:var(--fill)}
 <div class="bench">
 <nav class="lnb" id="lnb">
   <div class="lnb-head">
-    <b>길드 위키</b>
+    <div class="lnb-head-row"><b>길드 위키</b><button class="lnb-close" onclick="document.getElementById('lnb').classList.remove('open')" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="lnb-search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input type="text" id="searchInput" placeholder="검색..." oninput="onSearch(this.value)">
