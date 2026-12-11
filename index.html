@@ -174,6 +174,24 @@ svg{display:block;flex:none}
 .hc-tier.ssr{background:var(--ink-3);color:#fff}
 .hc-faction.guerrilla{background:#d44;}.hc-faction.ranger{background:#2a9d2a;}.hc-faction.legion{background:#3b7dd8;}
 @media(max-width:600px){.hero-db-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.sub-tab{padding:8px 12px;font-size:12px}}
+/* hero modal */
+.hero-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:20px}
+.hero-modal-overlay.open{display:flex}
+.hero-modal{background:var(--surface);border-radius:var(--r-lg);max-width:420px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:hmIn .2s var(--ease)}
+@keyframes hmIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.hero-modal-head{padding:20px 20px 0;display:flex;align-items:flex-start;gap:14px}
+.hero-modal-head .hm-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;flex:none}
+.hero-modal-head .hm-info{flex:1;min-width:0}
+.hero-modal-head .hm-name{font-size:18px;font-weight:700;color:var(--ink)}
+.hero-modal-head .hm-sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.hero-modal-head .hm-close{flex:none;cursor:pointer;color:var(--mute);background:none;border:none;padding:4px}
+.hero-modal-head .hm-close:hover{color:var(--ink)}
+.hero-modal-body{padding:16px 20px 20px}
+.hero-modal-body .hm-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.hero-modal-body .hm-row:last-child{border-bottom:none}
+.hero-modal-body .hm-label{color:var(--ink-3);font-weight:500}
+.hero-modal-body .hm-val{color:var(--ink);font-weight:600;text-align:right}
+.hero-modal-body .hm-desc{margin-top:12px;padding:12px;background:var(--fill);border-radius:var(--r);font-size:13px;color:var(--ink-2);line-height:1.6}
 
 .detail-body{padding:28px 32px 36px;line-height:1.9;font-size:14px;color:var(--ink-2)}
 .detail-body h3{color:var(--ink);font-size:16px;font-weight:700;line-height:1.4;margin:28px 0 12px;letter-spacing:-.2px}
@@ -419,7 +437,7 @@ tr:hover td{background:var(--fill)}
       <!-- ★ 과금 -->
       <a href="#article/min-purchase" data-id="min-purchase" data-cat="guide"><svg style="flex:none;color:var(--accent)" width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg>최소과금 추천 항목<span class="tag tag-과금" style="margin-left:auto">과금</span></a>
       <!-- 일반 -->
-      <a href="#article/hero-info" data-id="hero-info" data-cat="guide">영웅 출시일 & 영웅 데이터베이스<span class="tag tag-육성" style="margin-left:auto">육성</span></a>
+      <a href="#article/hero-info" data-id="hero-info" data-cat="guide">영웅 데이터베이스<span class="tag tag-육성" style="margin-left:auto">육성</span></a>
       <a href="#article/troop-burn" data-id="troop-burn" data-cat="guide">연병장 병사 소모방법<span class="tag tag-육성" style="margin-left:auto">육성</span></a>
       <a href="#article/watchtower" data-id="watchtower" data-cat="guide">감시탑 활용법<span class="tag tag-육성" style="margin-left:auto">육성</span></a>
       <a href="#article/stamina" data-id="stamina" data-cat="guide">스태미나 사용법<span class="tag tag-스태미나" style="margin-left:auto">스태미나</span></a>
@@ -705,7 +723,7 @@ tr:hover td{background:var(--fill)}
   <div class="gcard-meta"><span>[WEG] 화월</span><span>11/14</span></div>
 </a><a class="gcard" href="#article/hero-info" data-search="영웅 출시일 UR 진영 역할 탱커 딜러 게릴라 레인저 레기온 데이터베이스 라그나 클레오파트라 에드워드 프리드리히 마르텔">
   <div class="tag-row" style="align-self:flex-start"><span class="tag tag-육성">육성</span></div>
-  <h3>영웅 출시일 & 영웅 데이터베이스</h3>
+  <h3>영웅 데이터베이스</h3>
   <div class="gcard-desc">29명 영웅 DB — 진영/역할별 필터, 티어 정보</div>
 
   <div class="gcard-meta"><span>[WEG] 화월</span><span>11/22</span></div>
@@ -2073,55 +2091,20 @@ tr:hover td{background:var(--fill)}
 </div>
 </div></div>
 </div>
-<div class="detail-nav"><a href="#article/stamina"><span class="label">← 이전</span><span class="title">스태미나 사용법</span></a><a class="next" href="#article/hero-info"><span class="label">다음 →</span><span class="title">영웅 출시일 & UR영웅 진영별 역할</span></a></div>
+<div class="detail-nav"><a href="#article/stamina"><span class="label">← 이전</span><span class="title">스태미나 사용법</span></a><a class="next" href="#article/hero-info"><span class="label">다음 →</span><span class="title">영웅 데이터베이스</span></a></div>
 </div>
 <div class="page" id="page-hero-info">
 <div class="breadcrumb">
-  <a href="#guide">기초성장가이드</a><span class="sep">›</span><span>영웅 출시일 & UR영웅 진영별 역할</span>
+  <a href="#guide">기초성장가이드</a><span class="sep">›</span><span>영웅 데이터베이스</span>
 </div>
 <div class="detail-card">
   <div class="detail-head">
-    <h1>영웅 출시일 & UR영웅 진영별 역할</h1>
+    <h1>영웅 데이터베이스</h1>
     <div class="meta">[WEG] 화월 · 2026/11/22</div>
     <div class="tag-row"><span class="tag tag-육성">육성</span></div>
   </div>
   <div class="detail-body">
-<div class="sub-tabs">
-  <button class="sub-tab active" onclick="switchSubTab(this,'hero-tab-schedule')">출시일 & 역할</button>
-  <button class="sub-tab" onclick="switchSubTab(this,'hero-tab-db')">영웅 데이터베이스</button>
-</div>
-<div class="sub-pane active" id="hero-tab-schedule">
-<div style="display:flex;flex-direction:column;gap:32px">
-<div>
-<h3 style="margin:0 0 6px">UR영웅 진영별 역할</h3>
-<table style="margin:0"><tr><th>진영</th><th>탱커</th><th>딜러</th><th>서폿</th></tr><tr><td>게릴라 (곰)</td><td>라그나르, 유키무라</td><td>잔다르크, 아틸라</td><td>마르텔</td></tr><tr><td>레인저 (독수리)</td><td>넵스키, 클레오파트라</td><td>이순신, 살라딘, 에드워드</td><td>-</td></tr><tr><td>레기온 (사자)</td><td>하랄드, 프리드리히</td><td>화목란, 바르카, 부디카</td><td>-</td></tr></table>
-</div>
-<div>
-<h3 style="margin:0 0 6px">영웅 모집 일정표</h3>
-<table style="margin:0">
-<tr><th>등장(서버 일차)</th><th>영웅</th><th>진영·역할</th><th>일반 모집 추가</th></tr>
-<tr><td>1일차</td><td>라그나르</td><td>게릴라 탱커</td><td>처음부터</td></tr>
-<tr><td>1일차</td><td>잔다르크</td><td>게릴라 딜러</td><td>처음부터</td></tr>
-<tr><td>8일차</td><td>알렉산드르 넵스키</td><td>레인저 탱커</td><td>61일차부터</td></tr>
-<tr><td>8일차</td><td>이순신</td><td>레인저 딜러</td><td>61일차부터</td></tr>
-<tr><td>15일차</td><td>화목란</td><td>레기온 딜러</td><td>61일차부터</td></tr>
-<tr><td>22일차</td><td>카를 마르텔</td><td>게릴라 서포터</td><td>28일차부터</td></tr>
-<tr><td>29일차</td><td>사나다 유키무라</td><td>게릴라 탱커</td><td>91일차부터</td></tr>
-<tr><td>36일차</td><td>살라딘</td><td>레인저 딜러</td><td>-</td></tr>
-<tr><td>43일차</td><td>아틸라</td><td>게릴라 딜러</td><td>-</td></tr>
-<tr><td>57일차</td><td>하랄드</td><td>레기온 탱커</td><td>-</td></tr>
-<tr><td>64일차</td><td>클레오파트라</td><td>레인저 탱커</td><td>-</td></tr>
-<tr><td>71일차</td><td>에드워드</td><td>레인저 딜러</td><td>-</td></tr>
-<tr><td>85일차</td><td>프리드리히 1세</td><td>레기온 탱커</td><td>-</td></tr>
-<tr><td>92일차</td><td>부디카</td><td>레기온 딜러</td><td>-</td></tr>
-<tr><td>-</td><td>한니발 바르카</td><td>레기온 딜러</td><td>-</td></tr>
-</table>
-<div class="img-row" style="margin:0"><img src="img/hero_schedule.png" alt="영웅 모집 일정표 (원본)" class="wide" onclick="openModal(this)"></div>
-</div>
-</div>
-</div>
-<div class="sub-pane" id="hero-tab-db">
-<h3 style="margin:0 0 12px">영웅 데이터베이스 <span style="font-size:12px;font-weight:400;color:var(--ink-3)">(총 29명)</span></h3>
+<h3 style="margin:0 0 12px">영웅 목록 <span style="font-size:12px;font-weight:400;color:var(--ink-3)">(총 29명 — 카드를 눌러 상세 보기)</span></h3>
 <div class="hero-db-filters" id="heroDbFilters">
   <button class="active" data-filter="all" onclick="filterHeroes('all',this)">전체</button>
   <button data-filter="guerrilla" onclick="filterHeroes('guerrilla',this)" style="color:var(--red)">게릴라 (곰)</button>
@@ -2135,6 +2118,9 @@ tr:hover td{background:var(--fill)}
   <button data-filter="서포터" onclick="filterHeroesRole('서포터',this)">서포터</button>
 </div>
 <div class="hero-db-grid" id="heroDbGrid"></div>
+<div style="margin-top:28px">
+<h3 style="margin:0 0 6px">영웅 모집 일정표 (원본 이미지)</h3>
+<div class="img-row" style="margin:0"><img src="img/hero_schedule.png" alt="영웅 모집 일정표 (원본)" class="wide" onclick="openModal(this)"></div>
 </div>
 </div>
 </div>
@@ -2323,7 +2309,7 @@ tr:hover td{background:var(--fill)}
 </div>
 </div></div>
 </div>
-<div class="detail-nav"><a href="#article/hero-info"><span class="label">← 이전</span><span class="title">영웅 출시일 & UR영웅 진영별 역할</span></a><a class="next" href="#article/equip-craft"><span class="label">다음 →</span><span class="title">장비 제작 & 강화팁</span></a></div>
+<div class="detail-nav"><a href="#article/hero-info"><span class="label">← 이전</span><span class="title">영웅 데이터베이스</span></a><a class="next" href="#article/equip-craft"><span class="label">다음 →</span><span class="title">장비 제작 & 강화팁</span></a></div>
 </div>
 <div class="page" id="page-equip-craft">
 <div class="breadcrumb">
@@ -3243,46 +3229,37 @@ document.querySelectorAll('.history-board[data-per]').forEach(board => {
     d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
 })();
 
-// ── Sub-tabs ──
-function switchSubTab(btn, paneId) {
-  const wrap = btn.closest('.detail-body');
-  wrap.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
-  wrap.querySelectorAll('.sub-pane').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(paneId).classList.add('active');
-}
-
 // ── Hero Database ──
 const HEROES = [
-  {name:"라그나",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"SS",desc:"전방 보호자, 물리 피해에 강함. 모든 용도에서 필수급."},
-  {name:"사나다 유키무라",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"A",desc:"게릴라 2탱. 넵스키를 안 키웠으면 유키로 대체 가능."},
-  {name:"카를 마르텔",faction:"guerrilla",role:"서포터",rarity:"UR",tier:"SS",desc:"필수 아군 버퍼. 적 저항과 무관하게 아군 전원 버프."},
-  {name:"잔 다르크",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"A",desc:"광역 딜러. 뒷열 중앙 배치로 끝까지 딜 가능."},
-  {name:"아틸라",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"A",desc:"게릴라 딜러. 잔다르크와 함께 1군 핵심."},
-  {name:"프리드리히 1세",faction:"legion",role:"탱커",rarity:"UR",tier:"SS",desc:"레기온 핵심 탱커. 공격/방어 모두 S급."},
-  {name:"하랄 3세",faction:"legion",role:"탱커",rarity:"UR",tier:"A",desc:"레기온 서브 탱커."},
-  {name:"한니발 바르카",faction:"legion",role:"딜러",rarity:"UR",tier:"A",desc:"레기온 딜러. 2부대 편성 시 활용."},
-  {name:"뮬란",faction:"legion",role:"딜러",rarity:"UR",tier:"A",desc:"레기온 딜러. 15일차에 등장."},
-  {name:"부디카",faction:"legion",role:"딜러",rarity:"UR",tier:"A",desc:"레기온 딜러. 92일차 등장."},
-  {name:"클레오파트라",faction:"ranger",role:"탱커",rarity:"UR",tier:"SS",desc:"레인저 핵심 탱커. 모든 용도에서 필수급."},
-  {name:"알렉산드르 넵스키",faction:"ranger",role:"탱커",rarity:"UR",tier:"A",desc:"레인저 방어 탱커. 8일차 등장."},
-  {name:"에드워드",faction:"ranger",role:"딜러",rarity:"UR",tier:"SS",desc:"레인저 핵심 딜러. 몬스터/공격 S급."},
-  {name:"살라딘",faction:"ranger",role:"딜러",rarity:"UR",tier:"A",desc:"레인저 딜러. 36일차 등장."},
-  {name:"이순신",faction:"ranger",role:"딜러",rarity:"UR",tier:"A",desc:"레인저 딜러. 8일차 등장."},
-  {name:"비요른",faction:"guerrilla",role:"탱커",rarity:"SSR",tier:"SSR",desc:"초반 게릴라 탱커. UR 올 때까지 1군 채움."},
-  {name:"윌리엄",faction:"guerrilla",role:"탱커",rarity:"SSR",tier:"SSR",desc:"게릴라 SSR 탱커."},
-  {name:"블로섬",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",desc:"게릴라 SSR 딜러."},
-  {name:"광전사",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",desc:"게릴라 SSR 딜러."},
-  {name:"레오니다스",faction:"legion",role:"탱커",rarity:"SSR",tier:"SSR",desc:"레기온 SSR 탱커."},
-  {name:"레온",faction:"legion",role:"탱커",rarity:"SSR",tier:"SSR",desc:"레기온 SSR 탱커."},
-  {name:"케이",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",desc:"레기온 SSR 딜러."},
-  {name:"랜슬롯",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",desc:"레기온 SSR 딜러."},
-  {name:"아미나",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",desc:"레기온 SSR 딜러."},
-  {name:"웨이드",faction:"ranger",role:"탱커",rarity:"SSR",tier:"SSR",desc:"레인저 SSR 탱커."},
-  {name:"아퀼루스",faction:"ranger",role:"서포터",rarity:"SSR",tier:"SSR",desc:"레인저 SSR 서포터."},
-  {name:"바투",faction:"ranger",role:"딜러",rarity:"SSR",tier:"SSR",desc:"레인저 SSR 딜러."},
-  {name:"로빈 후드",faction:"ranger",role:"딜러",rarity:"SSR",tier:"SSR",desc:"레인저 SSR 딜러."},
-  {name:"로완",faction:"ranger",role:"딜러",rarity:"SSR",tier:"SSR",desc:"레인저 SSR 딜러."}
+  {name:"라그나",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"SS",day:"1일차",recruit:"처음부터",desc:"전방 보호자, 물리 피해에 강함. 모든 용도에서 필수급."},
+  {name:"잔 다르크",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"A",day:"1일차",recruit:"처음부터",desc:"광역 딜러. 뒷열 중앙 배치로 끝까지 딜 가능."},
+  {name:"카를 마르텔",faction:"guerrilla",role:"서포터",rarity:"UR",tier:"SS",day:"22일차",recruit:"28일차부터",desc:"필수 아군 버퍼. 적 저항과 무관하게 아군 전원 버프."},
+  {name:"사나다 유키무라",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"A",day:"29일차",recruit:"91일차부터",desc:"게릴라 2탱. 넵스키를 안 키웠으면 유키로 대체 가능."},
+  {name:"아틸라",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"A",day:"43일차",recruit:"-",desc:"게릴라 딜러. 잔다르크와 함께 1군 핵심."},
+  {name:"알렉산드르 넵스키",faction:"ranger",role:"탱커",rarity:"UR",tier:"A",day:"8일차",recruit:"61일차부터",desc:"레인저 방어 탱커."},
+  {name:"이순신",faction:"ranger",role:"딜러",rarity:"UR",tier:"A",day:"8일차",recruit:"61일차부터",desc:"레인저 딜러."},
+  {name:"살라딘",faction:"ranger",role:"딜러",rarity:"UR",tier:"A",day:"36일차",recruit:"-",desc:"레인저 딜러."},
+  {name:"클레오파트라",faction:"ranger",role:"탱커",rarity:"UR",tier:"SS",day:"64일차",recruit:"-",desc:"레인저 핵심 탱커. 모든 용도에서 필수급."},
+  {name:"에드워드",faction:"ranger",role:"딜러",rarity:"UR",tier:"SS",day:"71일차",recruit:"-",desc:"레인저 핵심 딜러. 몬스터/공격 S급."},
+  {name:"뮬란",faction:"legion",role:"딜러",rarity:"UR",tier:"A",day:"15일차",recruit:"61일차부터",desc:"레기온 딜러."},
+  {name:"하랄 3세",faction:"legion",role:"탱커",rarity:"UR",tier:"A",day:"57일차",recruit:"-",desc:"레기온 서브 탱커."},
+  {name:"프리드리히 1세",faction:"legion",role:"탱커",rarity:"UR",tier:"SS",day:"85일차",recruit:"-",desc:"레기온 핵심 탱커. 공격/방어 모두 S급."},
+  {name:"부디카",faction:"legion",role:"딜러",rarity:"UR",tier:"A",day:"92일차",recruit:"-",desc:"레기온 딜러."},
+  {name:"한니발 바르카",faction:"legion",role:"딜러",rarity:"UR",tier:"A",day:"-",recruit:"-",desc:"레기온 딜러. 2부대 편성 시 활용."},
+  {name:"비요른",faction:"guerrilla",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"초반 게릴라 탱커. UR 올 때까지 1군 채움."},
+  {name:"윌리엄",faction:"guerrilla",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 탱커."},
+  {name:"블로섬",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 딜러."},
+  {name:"광전사",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 딜러."},
+  {name:"레오니다스",faction:"legion",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 탱커."},
+  {name:"레온",faction:"legion",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 탱커."},
+  {name:"케이",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 딜러."},
+  {name:"랜슬롯",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 딜러."},
+  {name:"아미나",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 딜러."},
+  {name:"웨이드",faction:"ranger",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레인저 SSR 탱커."},
+  {name:"아퀼루스",faction:"ranger",role:"서포터",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레인저 SSR 서포터."},
+  {name:"바투",faction:"ranger",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레인저 SSR 딜러."},
+  {name:"로빈 후드",faction:"ranger",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레인저 SSR 딜러."},
+  {name:"로완",faction:"ranger",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레인저 SSR 딜러."}
 ];
 
 let heroFactionFilter = 'all';
@@ -3300,12 +3277,13 @@ function renderHeroes() {
   const factionName = {guerrilla:'게릴라',ranger:'레인저',legion:'레기온'};
   const tierClass = t => t === 'SS' ? 'ss' : t === 'A' ? 'a' : 'ssr';
   const tierLabel = t => t === 'SSR' ? 'SSR' : t;
-  grid.innerHTML = filtered.map(h => `
-    <div class="hero-card" data-faction="${h.faction}" data-role="${h.role}" title="${h.desc}">
+  grid.innerHTML = filtered.map((h,i) => `
+    <div class="hero-card" data-faction="${h.faction}" data-role="${h.role}" onclick="openHeroModal(${i})" style="cursor:pointer">
       <div class="hc-icon hc-faction ${h.faction}" style="background:${factionColor[h.faction]}">${h.name[0]}</div>
       <div class="hc-name">${h.name}</div>
       <div class="hc-role">${factionName[h.faction]} · ${h.role}</div>
       <span class="hc-tier ${tierClass(h.tier)}">${tierLabel(h.tier)}</span>
+      ${h.day !== '-' ? `<div style="font-size:10px;color:var(--ink-3);margin-top:4px">${h.day} 등장</div>` : ''}
     </div>
   `).join('');
 }
@@ -3324,8 +3302,41 @@ function filterHeroesRole(role, btn) {
 }
 renderHeroes();
 
+function openHeroModal(idx) {
+  const h = HEROES[idx];
+  const factionColor = {guerrilla:'#d44',ranger:'#2a9d2a',legion:'#3b7dd8'};
+  const factionName = {guerrilla:'게릴라 (곰)',ranger:'레인저 (독수리)',legion:'레기온 (사자)'};
+  const tierLabel = h.tier === 'SSR' ? 'SSR (초반용)' : h.tier === 'SS' ? 'SS — 필수급' : 'A — 핵심';
+  const modal = document.getElementById('heroModalContent');
+  modal.innerHTML = `
+    <div class="hero-modal-head">
+      <div class="hm-icon" style="background:${factionColor[h.faction]}">${h.name[0]}</div>
+      <div class="hm-info">
+        <div class="hm-name">${h.name}</div>
+        <div class="hm-sub">${factionName[h.faction]} · ${h.role} · ${h.rarity}</div>
+      </div>
+      <button class="hm-close" onclick="closeHeroModal()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="hero-modal-body">
+      <div class="hm-row"><span class="hm-label">티어</span><span class="hm-val">${tierLabel}</span></div>
+      <div class="hm-row"><span class="hm-label">진영</span><span class="hm-val">${factionName[h.faction]}</span></div>
+      <div class="hm-row"><span class="hm-label">역할</span><span class="hm-val">${h.role}</span></div>
+      <div class="hm-row"><span class="hm-label">등급</span><span class="hm-val">${h.rarity}</span></div>
+      <div class="hm-row"><span class="hm-label">등장 (서버 일차)</span><span class="hm-val">${h.day}</span></div>
+      <div class="hm-row"><span class="hm-label">일반 모집 추가</span><span class="hm-val">${h.recruit}</span></div>
+      <div class="hm-desc">${h.desc}</div>
+    </div>`;
+  document.getElementById('heroModal').classList.add('open');
+}
+function closeHeroModal() {
+  document.getElementById('heroModal').classList.remove('open');
+}
+
 // ── Init ──
 navigate(location.hash.slice(1) || 'home');
 </script>
+<div class="hero-modal-overlay" id="heroModal" onclick="if(event.target===this)closeHeroModal()">
+  <div class="hero-modal" id="heroModalContent"></div>
+</div>
 </body>
 </html>
