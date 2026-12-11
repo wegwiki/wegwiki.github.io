@@ -161,19 +161,23 @@ svg{display:block;flex:none}
 /* hero-db */
 .hero-db-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .hero-db-filters button{padding:5px 14px;font-size:12px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--ink-2);cursor:pointer;transition:all .15s}
-.hero-db-filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.hero-db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.hero-card{background:var(--fill);border-radius:var(--r);padding:14px 12px;text-align:center;border:2px solid var(--line);transition:border-color .15s}
+.hero-db-filters button.active{color:#fff!important}
+.hero-db-filters button[data-filter="all"].active{background:var(--accent);border-color:var(--accent)}
+.hero-db-filters button[data-filter="guerrilla"].active{background:#d44;border-color:#d44}
+.hero-db-filters button[data-filter="ranger"].active{background:#2a9d2a;border-color:#2a9d2a}
+.hero-db-filters button[data-filter="legion"].active{background:#3b7dd8;border-color:#3b7dd8}
+.hero-db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.hero-card{background:var(--fill);border-radius:var(--r);padding:8px 12px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);transition:border-color .15s}
 .hero-card:hover{border-color:var(--accent)}
-.hero-card .hc-icon{width:48px;height:48px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
-.hero-card .hc-name{font-size:13px;font-weight:700;color:var(--ink)}
-.hero-card .hc-role{font-size:11px;color:var(--ink-3);margin-top:2px}
-.hero-card .hc-tier{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;margin-top:6px}
+.hero-card .hc-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex:none}
+.hero-card .hc-name{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.hero-card .hc-role{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.hero-card .hc-tier{display:inline-block;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;margin-left:auto;flex:none}
 .hc-tier.ss{background:#ff6b35;color:#fff}
 .hc-tier.a{background:var(--accent);color:#fff}
 .hc-tier.ssr{background:var(--ink-3);color:#fff}
 .hc-faction.guerrilla{background:#d44;}.hc-faction.ranger{background:#2a9d2a;}.hc-faction.legion{background:#3b7dd8;}
-@media(max-width:600px){.hero-db-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.sub-tab{padding:8px 12px;font-size:12px}}
+@media(max-width:600px){.hero-db-grid{grid-template-columns:1fr}}
 /* hero modal */
 .hero-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:20px}
 .hero-modal-overlay.open{display:flex}
@@ -2117,7 +2121,12 @@ tr:hover td{background:var(--fill)}
   <button data-filter="딜러" onclick="filterHeroesRole('딜러',this)">딜러</button>
   <button data-filter="서포터" onclick="filterHeroesRole('서포터',this)">서포터</button>
 </div>
-<div class="hero-db-grid" id="heroDbGrid"></div>
+<h4 style="margin:0 0 10px;font-size:14px;color:var(--ink);border-bottom:2px solid #ff6b35;padding-bottom:6px">UR 영웅</h4>
+<div class="hero-db-grid" id="heroDbGridUR"></div>
+<h4 style="margin:24px 0 10px;font-size:14px;color:var(--ink);border-bottom:2px solid var(--ink-3);padding-bottom:6px">SSR 영웅</h4>
+<div class="hero-db-grid" id="heroDbGridSSR"></div>
+<h4 style="margin:24px 0 10px;font-size:14px;color:var(--ink);border-bottom:2px solid var(--mute);padding-bottom:6px">SR 영웅</h4>
+<div class="hero-db-grid" id="heroDbGridSR"></div>
 <div style="margin-top:28px">
 <h3 style="margin:0 0 6px">영웅 모집 일정표 (원본 이미지)</h3>
 <div class="img-row" style="margin:0"><img src="img/hero_schedule.png" alt="영웅 모집 일정표 (원본)" class="wide" onclick="openModal(this)"></div>
@@ -3232,10 +3241,10 @@ document.querySelectorAll('.history-board[data-per]').forEach(board => {
 // ── Hero Database ──
 const HEROES = [
   {name:"라그나",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"SS",day:"1일차",recruit:"처음부터",desc:"전방 보호자, 물리 피해에 강함. 모든 용도에서 필수급."},
-  {name:"잔 다르크",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"A",day:"1일차",recruit:"처음부터",desc:"광역 딜러. 뒷열 중앙 배치로 끝까지 딜 가능."},
+  {name:"잔 다르크",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"SS",day:"1일차",recruit:"처음부터",desc:"광역 딜러. 뒷열 중앙 배치로 끝까지 딜 가능."},
   {name:"카를 마르텔",faction:"guerrilla",role:"서포터",rarity:"UR",tier:"SS",day:"22일차",recruit:"28일차부터",desc:"필수 아군 버퍼. 적 저항과 무관하게 아군 전원 버프."},
-  {name:"사나다 유키무라",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"A",day:"29일차",recruit:"91일차부터",desc:"게릴라 2탱. 넵스키를 안 키웠으면 유키로 대체 가능."},
-  {name:"아틸라",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"A",day:"43일차",recruit:"-",desc:"게릴라 딜러. 잔다르크와 함께 1군 핵심."},
+  {name:"사나다 유키무라",faction:"guerrilla",role:"탱커",rarity:"UR",tier:"SS",day:"29일차",recruit:"91일차부터",desc:"게릴라 2탱. 넵스키를 안 키웠으면 유키로 대체 가능."},
+  {name:"아틸라",faction:"guerrilla",role:"딜러",rarity:"UR",tier:"SS",day:"43일차",recruit:"-",desc:"게릴라 딜러. 잔다르크와 함께 1군 핵심."},
   {name:"알렉산드르 넵스키",faction:"ranger",role:"탱커",rarity:"UR",tier:"A",day:"8일차",recruit:"61일차부터",desc:"레인저 방어 탱커."},
   {name:"이순신",faction:"ranger",role:"딜러",rarity:"UR",tier:"A",day:"8일차",recruit:"61일차부터",desc:"레인저 딜러."},
   {name:"살라딘",faction:"ranger",role:"딜러",rarity:"UR",tier:"A",day:"36일차",recruit:"-",desc:"레인저 딜러."},
@@ -3249,9 +3258,9 @@ const HEROES = [
   {name:"비요른",faction:"guerrilla",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"초반 게릴라 탱커. UR 올 때까지 1군 채움."},
   {name:"윌리엄",faction:"guerrilla",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 탱커."},
   {name:"블로섬",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 딜러."},
-  {name:"광전사",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 딜러."},
+  {name:"버서커",faction:"guerrilla",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"게릴라 SSR 딜러."},
   {name:"레오니다스",faction:"legion",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 탱커."},
-  {name:"레온",faction:"legion",role:"탱커",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 탱커."},
+  {name:"레온",faction:"legion",role:"탱커",rarity:"SR",tier:"SR",day:"-",recruit:"-",desc:"레기온 SR 탱커."},
   {name:"케이",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 딜러."},
   {name:"랜슬롯",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 딜러."},
   {name:"아미나",faction:"legion",role:"딜러",rarity:"SSR",tier:"SSR",day:"-",recruit:"-",desc:"레기온 SSR 딜러."},
@@ -3266,8 +3275,10 @@ let heroFactionFilter = 'all';
 let heroRoleFilter = 'all';
 
 function renderHeroes() {
-  const grid = document.getElementById('heroDbGrid');
-  if (!grid) return;
+  const gridUR = document.getElementById('heroDbGridUR');
+  const gridSSR = document.getElementById('heroDbGridSSR');
+  const gridSR = document.getElementById('heroDbGridSR');
+  if (!gridUR) return;
   const filtered = HEROES.filter(h => {
     if (heroFactionFilter !== 'all' && h.faction !== heroFactionFilter) return false;
     if (heroRoleFilter !== 'all' && h.role !== heroRoleFilter) return false;
@@ -3276,16 +3287,21 @@ function renderHeroes() {
   const factionColor = {guerrilla:'#d44',ranger:'#2a9d2a',legion:'#3b7dd8'};
   const factionName = {guerrilla:'게릴라',ranger:'레인저',legion:'레기온'};
   const tierClass = t => t === 'SS' ? 'ss' : t === 'A' ? 'a' : 'ssr';
-  const tierLabel = t => t === 'SSR' ? 'SSR' : t;
-  grid.innerHTML = filtered.map((h,i) => `
-    <div class="hero-card" data-faction="${h.faction}" data-role="${h.role}" onclick="openHeroModal(${i})" style="cursor:pointer">
+  const tierLabel = t => (t === 'SSR' || t === 'SR') ? t : t;
+  const renderCard = (h) => {
+    const i = HEROES.indexOf(h);
+    return `<div class="hero-card" data-faction="${h.faction}" data-role="${h.role}" onclick="openHeroModal(${i})" style="cursor:pointer">
       <div class="hc-icon hc-faction ${h.faction}" style="background:${factionColor[h.faction]}">${h.name[0]}</div>
-      <div class="hc-name">${h.name}</div>
-      <div class="hc-role">${factionName[h.faction]} · ${h.role}</div>
+      <div style="min-width:0"><div class="hc-name">${h.name}</div><div class="hc-role">${factionName[h.faction]} · ${h.role}${h.day !== '-' ? ' · '+h.day : ''}</div></div>
       <span class="hc-tier ${tierClass(h.tier)}">${tierLabel(h.tier)}</span>
-      ${h.day !== '-' ? `<div style="font-size:10px;color:var(--ink-3);margin-top:4px">${h.day} 등장</div>` : ''}
-    </div>
-  `).join('');
+    </div>`;
+  };
+  const ur = filtered.filter(h => h.rarity === 'UR');
+  const ssr = filtered.filter(h => h.rarity === 'SSR');
+  const sr = filtered.filter(h => h.rarity === 'SR');
+  gridUR.innerHTML = ur.length ? ur.map(renderCard).join('') : '<div style="color:var(--ink-3);font-size:13px;padding:12px 0">해당 조건의 UR 영웅이 없습니다.</div>';
+  gridSSR.innerHTML = ssr.length ? ssr.map(renderCard).join('') : '<div style="color:var(--ink-3);font-size:13px;padding:12px 0">해당 조건의 SSR 영웅이 없습니다.</div>';
+  gridSR.innerHTML = sr.length ? sr.map(renderCard).join('') : '<div style="color:var(--ink-3);font-size:13px;padding:12px 0">해당 조건의 SR 영웅이 없습니다.</div>';
 }
 
 function filterHeroes(faction, btn) {
@@ -3316,6 +3332,16 @@ function openHeroModal(idx) {
         <div class="hm-sub">${factionName[h.faction]} · ${h.role} · ${h.rarity}</div>
       </div>
       <button class="hm-close" onclick="closeHeroModal()" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div style="padding:12px 20px 0">
+      <div style="padding:14px;background:${h.tier === 'SS' ? 'rgba(255,107,53,.08)' : h.rarity === 'UR' ? 'rgba(59,130,246,.08)' : 'rgba(0,0,0,.04)'};border-radius:var(--r)">
+        <div style="font-size:15px;font-weight:700;color:${h.tier === 'SS' ? '#ff6b35' : h.rarity === 'UR' ? '#3b82f6' : 'var(--ink-3)'};margin-bottom:6px">Q. 이거 키워도 돼요?</div>
+        <div style="font-size:14px;color:var(--ink-2);line-height:1.6">${h.tier === 'SS'
+          ? 'A. 몬스터, 공격, 방어에서 범용성 넓은 S티어예요. 자원을 모두 넣어도 됩니다.'
+          : h.rarity === 'UR'
+          ? 'A. 몬스터, 공격, 방어에서 A티어예요. S랭 영웅을 다 키운 뒤 후순위로 키워주세요.'
+          : 'A. UR 영웅을 먼저 키우세요. 2~3부대에 넣을 UR이 없을 때 빈자리 채우는 용도로 쓰시면 됩니다.'}</div>
+      </div>
     </div>
     <div class="hero-modal-body">
       <div class="hm-row"><span class="hm-label">티어</span><span class="hm-val">${tierLabel}</span></div>
